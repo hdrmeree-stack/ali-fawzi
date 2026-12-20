@@ -1,0 +1,9 @@
+{
+  "name": "ali-fawzi",
+  "version": "1.0.0",
+  "description": "Ali Fawzi - Arabic multiplayer word-guessing game (Codenames-style)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2", "socket.io": "^4.7.5" }
+}
