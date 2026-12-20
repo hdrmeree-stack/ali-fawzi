@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Fawzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Ali Fawzi</h1><p>لعبة الكلمات السرية</p></header>
+<main>
+  <!-- الصفحة الرئيسية -->
+  <section id="home" class="panel">
+    <input id="name" maxlength="16" placeholder="اسمك" autocomplete="off">
+    <button id="create" class="btn main">إنشاء غرفة جديدة</button>
+    <div class="or">أو ادخل غرفة صديقك</div>
+    <div class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="رمز الغرفة"><button id="join" class="btn">دخول</button></div>
+    <details><summary>كيف تُلعب؟</summary>
+      <p>فريقان: الأحمر والأزرق. لكل فريق قائد جواسيس يرى ألوان البطاقات كلها، والباقون مخمّنون.</p>
+      <p>القائد يعطي تلميحاً من كلمة واحدة مع رقم، والمخمّنون يختارون الكلمات التي يظنون أنها تخص فريقهم.</p>
+      <p>بطاقة فريقك: كمّل التخمين. بطاقة محايدة أو للخصم: ينتهي دورك. بطاقة القاتل: تخسر فوراً. من يكشف كل كلمات فريقه أولاً يفوز.</p>
+    </details>
+  </section>
+
+  <!-- غرفة الانتظار -->
+  <section id="lobby" class="panel wide" hidden>
+    <div class="code-box"><span>رمز الغرفة</span><strong id="roomCode"></strong><button id="share" class="btn small">نسخ رابط الدعوة</button></div>
+    <div id="teams" class="teams"></div>
+    <p id="unassigned" class="muted"></p>
+    <button id="start" class="btn main" hidden>ابدأ اللعبة</button>
+    <p id="waitHost" class="muted" hidden>بانتظار صاحب الغرفة ليبدأ اللعبة</p>
+  </section>
+
+  <!-- اللعبة -->
+  <section id="game" class="wide" hidden>
+    <div class="bar">
+      <div class="score red"><b id="redLeft"></b><span>الأحمر</span></div>
+      <div id="turn" class="turn"></div>
+      <div class="score blue"><b id="blueLeft"></b><span>الأزرق</span></div>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="clueView" class="clue" hidden></div>
+    <form id="clueForm" class="row" hidden>
+      <input id="clueWord" placeholder="تلميح من كلمة واحدة" autocomplete="off">
+      <input id="clueNum" type="number" min="1" max="9" value="1">
+      <button class="btn main">أرسل</button>
+    </form>
+    <div id="grid" class="grid"></div>
+    <button id="pass" class="btn" hidden>إنهاء الدور</button>
+    <div id="over" class="over" hidden><div><h2 id="overTitle"></h2><p id="overText"></p><button id="again" class="btn main" hidden>جولة جديدة</button></div></div>
+  </section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
